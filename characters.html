@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranger Things | Characters</title>
+<link rel="icon" type="image/png" href="img/dd.png">
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#000;
+    color:#fff;
+}
+
+/* HAMBURGER */
+.hamburger{
+    position:fixed;
+    top:20px;
+    left:20px;
+    z-index:1000;
+    cursor:pointer;
+}
+.hamburger div{
+    width:28px;
+    height:3px;
+    background:#fff;
+    margin:6px 0;
+}
+
+/* MENU */
+.menu{
+    position:fixed;
+    top:0;
+    left:-260px;
+    width:260px;
+    height:100%;
+    background:#111;
+    transition:.3s;
+    z-index:999;
+}
+.menu.open{ left:0; }
+.menu ul{
+    list-style:none;
+    padding:80px 20px;
+}
+.menu li{ margin:18px 0; }
+.menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+}
+.submenu{
+    display:none;
+    padding-left:15px;
+}
+.submenu.open{ display:block; }
+.submenu a{
+    font-size:16px;
+    color:#ccc;
+}
+
+/* CONTENT */
+section{
+    max-width:1200px;
+    margin:80px auto;
+    padding:0 20px;
+}
+
+h1{
+    text-align:center;
+    color:red;
+    margin-bottom:50px;
+}
+h2{
+    color:#ff3333;
+    margin-top:60px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:25px;
+}
+
+.card{
+    background:#111;
+    border-radius:14px;
+    overflow:hidden;
+    transition:transform .3s, box-shadow .3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 25px rgba(255,0,0,.5);
+}
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+.card .info{
+    padding:15px;
+}
+.card h3{
+    margin:0 0 8px;
+    color:red;
+}
+.card p{
+    font-size:14px;
+    line-height:1.5;
+    color:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HAMBURGER -->
+<div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+</div>
+
+<!-- MENU -->
+<nav class="menu" id="menu">
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="movies.html">Movies</a></li>
+    <li>
+        <a href="#" onclick="toggleSubmenu('seasons')">Seasons</a>
+        <ul class="submenu" id="submenu-seasons">
+            <li><a href="season1.html">Season 1</a></li>
+            <li><a href="season2.html">Season 2</a></li>
+            <li><a href="season3.html">Season 3</a></li>
+            <li><a href="season4.html">Season 4</a></li>
+        </ul>
+          <li><a href="aboutus.html">About Us</a></li>
+    </li>
+</ul>
+</nav>
+
+
+<section>
+<h1>Main Characters</h1>
+
+<h2>🌟 The Kids (The Party)</h2>
+<div class="grid">
+    <div class="card">
+        <img src="img/eleven.jpg">
+        <div class="info">
+            <h3>Eleven</h3>
+            <p>A girl with powerful psychokinetic abilities who becomes the key to stopping the Upside Down.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/mike.jpg">
+        <div class="info">
+            <h3>Mike Wheeler</h3>
+            <p>The emotional leader of the group and Eleven’s closest ally.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/dustin.jpg">
+        <div class="info">
+            <h3>Dustin Henderson</h3>
+            <p>Smart, funny, and loyal — the heart of the group.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/lucas.jpg">
+        <div class="info">
+            <h3>Lucas Sinclair</h3>
+            <p>Brave and practical, often the most realistic thinker.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/will.jfif">
+        <div class="info">
+            <h3>Will Byers</h3>
+            <p>Sensitive and artistic, deeply connected to the Upside Down.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/max.jpg">
+        <div class="info">
+            <h3>Max Mayfield</h3>
+            <p>Fearless and independent, forming a strong bond with Eleven.</p>
+        </div>
+    </div>
+</div>
+
+<h2>👨‍👩‍👧‍👦 The Teens</h2>
+<div class="grid">
+    <div class="card">
+        <img src="img/nancy.jpg">
+        <div class="info">
+            <h3>Nancy Wheeler</h3>
+            <p>Determined and investigative, always searching for the truth.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/jonathan.jpg">
+        <div class="info">
+            <h3>Jonathan Byers</h3>
+            <p>Quiet and creative, fiercely protective of his family.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/steve.jpg">
+        <div class="info">
+            <h3>Steve Harrington</h3>
+            <p>From popular teen to selfless protector — one of the best arcs.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/robin.jpg">
+        <div class="info">
+            <h3>Robin Buckley</h3>
+            <p>Sharp-witted and brave, Steve’s closest friend.</p>
+        </div>
+    </div>
+</div>
+
+<h2>🧑‍✈️ The Adults</h2>
+<div class="grid">
+    <div class="card">
+        <img src="img/hop.jpeg">
+        <div class="info">
+            <h3>Jim Hopper</h3>
+            <p>The tough but caring police chief and Eleven’s father figure.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/joyce.jpg">
+        <div class="info">
+            <h3>Joyce Byers</h3>
+            <p>A fiercely loving mother who never gives up.</p>
+        </div>
+    </div>
+</div>
+
+<h2>😈 Major Antagonists</h2>
+<div class="grid">
+    <div class="card">
+        <img src="img/demo.png">
+        <div class="info">
+            <h3>Demogorgon</h3>
+            <p>The first monster to escape from the Upside Down.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/mindflayer.png">
+        <div class="info">
+            <h3>Mind Flayer</h3>
+            <p>A shadow entity controlling creatures and humans alike.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="img/vecna.png">
+        <div class="info">
+            <h3>Vecna</h3>
+            <p>The mastermind behind the horrors of the Upside Down.</p>
+        </div>
+    </div>
+</div>
+
+</section>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("open");
+}
+function toggleSubmenu(){
+    document.getElementById("submenu").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>

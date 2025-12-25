@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | Stranger Things Fan Site</title>
+<link rel="icon" type="image/png" href="img/dd.png">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ===== Thunder Background ===== */
+.thunder {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+.bolt {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, red, transparent);
+    animation: flash 2s infinite;
+}
+.bolt:nth-child(1){left:10%}
+.bolt:nth-child(2){left:30%;animation-delay:.5s}
+.bolt:nth-child(3){left:50%;animation-delay:1s}
+.bolt:nth-child(4){left:70%;animation-delay:1.5s}
+.bolt:nth-child(5){left:90%;animation-delay:2s}
+@keyframes flash { 0%,100%{opacity:0} 50%{opacity:1} }
+
+/* ===== Hamburger ===== */
+.hamburger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    cursor: pointer;
+}
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 5px 0;
+    transition: .3s;
+}
+.hamburger.open div:nth-child(1){transform:rotate(-45deg) translate(-5px,6px)}
+.hamburger.open div:nth-child(2){opacity:0}
+.hamburger.open div:nth-child(3){transform:rotate(45deg) translate(-5px,-6px)}
+
+/* ===== Menu ===== */
+.menu {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #111;
+    transition: .3s;
+    z-index: 999;
+}
+.menu.open { left: 0; }
+.menu ul { list-style: none; padding: 60px 20px; }
+.menu li { margin: 20px 0; }
+.menu a { color: #fff; text-decoration: none; font-size: 18px; }
+.submenu { display: none; padding-left: 15px; }
+.submenu.open { display: block; }
+.submenu a { font-size: 16px; color: #bbb; }
+
+/* ===== Neon Headings ===== */
+h1, h2 {
+    text-align: center;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000;
+    margin-bottom: 20px;
+}
+h1 {
+    font-size: 3em;
+    margin-top: 50px;
+}
+
+/* ===== About Text ===== */
+.about-text {
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    font-size: 1.2em;
+    line-height: 1.6;
+    text-align: center;
+    color: #fff;
+}
+.about-text span {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #ff00ff;
+}
+
+/* ===== Neon Cards for Skills/Hobbies ===== */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+.card {
+    background: rgba(255,0,0,0.1);
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    padding: 20px;
+    width: 250px;
+    transition: all .3s ease;
+    box-shadow: 0 0 20px red;
+    text-align: center;
+}
+.card:hover {
+    box-shadow: 0 0 40px red, 0 0 80px #ff00ff;
+    transform: translateY(-10px);
+}
+.card h3 {
+    color: #ff0000;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px red, 0 0 10px #ff00ff;
+}
+.card p { color: #fff; font-size: 1em; }
+
+/* ===== Neon Social Icons ===== */
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 80px;
+}
+.socials a {
+    color: #ff0000;
+    font-size: 2.2em;
+    text-decoration: none;
+    transition: all .3s ease;
+    text-shadow: 0 0 5px red, 0 0 10px #ff0000;
+}
+.socials a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #ff00ff;
+    transform: scale(1.3);
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+}
+
+</style>
+
+<!-- ===== Font Awesome for Social Icons ===== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="thunder">
+    <div class="bolt"></div><div class="bolt"></div>
+    <div class="bolt"></div><div class="bolt"></div>
+    <div class="bolt"></div>
+</div>
+
+<div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+</div>
+
+<nav class="menu" id="menu">
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="movies.html">Movies</a></li>
+    <li>
+        <a href="#" onclick="toggleSubmenu('seasons')">Seasons</a>
+        <ul class="submenu" id="submenu-seasons">
+            <li><a href="season1.html">Season 1</a></li>
+            <li><a href="season2.html">Season 2</a></li>
+            <li><a href="season3.html">Season 3</a></li>
+            <li><a href="season4.html">Season 4</a></li>
+        </ul>
+          <li><a href="aboutus.html">About Us</a></li>
+    </li>
+</ul>
+</nav>
+
+<section>
+<h1>About Me</h1>
+
+<div class="about-text">
+    Welcome to the <span>Upside Down</span> of my world! 🌌 I’m <span>Muki</span>, a passionate fan of Stranger Things and neon thrills.  
+    I love exploring mysterious worlds, creating fan experiences, and bringing the darkness of Hawkins into bright neon lights.  
+    If you love adventures, epic shows, and glow-in-the-dark vibes, you’re in the right place. 🔮
+</div>
+
+<h2>My Skills & Hobbies</h2>
+<div class="cards">
+    <div class="card">
+        <h3>Web Design</h3>
+        <p>Crafting neon-inspired fan pages and interactive experiences.</p>
+    </div>
+    <div class="card">
+        <h3>Stranger Things Fandom</h3>
+        <p>Binge-watching, analyzing, and sharing theories about Hawkins.</p>
+    </div>
+    <div class="card">
+        <h3>Creativity</h3>
+        <p>Building immersive experiences that feel alive in neon shadows.</p>
+    </div>
+    <div class="card">
+        <h3>Fun & Humor</h3>
+        <p>Adding a touch of playfulness in everything I do.</p>
+    </div>
+</div>
+
+<h2>Connect With Me</h2>
+<div class="socials">
+    <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://www.instagram.com/steve__the__harrington/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://github.com/srimukilan4-bit" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/mukilan-sri-a50078385/" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+</section>
+
+<footer>
+    <p>© 2025 Stranger Things Fan Site</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.querySelector('.hamburger').classList.toggle('open');
+    document.getElementById('menu').classList.toggle('open');
+}
+function toggleSubmenu(id){
+    document.getElementById('submenu-'+id).classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

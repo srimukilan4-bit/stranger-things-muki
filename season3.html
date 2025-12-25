@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranger Things | Season 3</title>
+<link rel="icon" type="image/png" href="img/dd.png">
+
+<style>
+/* ===== Body & Background ===== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ===== Thunder Background ===== */
+.thunder {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+.bolt {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #ff0000, transparent);
+    animation: flash 2s infinite;
+}
+.bolt:nth-child(1){ left:10%; animation-delay:0s; }
+.bolt:nth-child(2){ left:30%; animation-delay:0.5s; }
+.bolt:nth-child(3){ left:50%; animation-delay:1s; }
+.bolt:nth-child(4){ left:70%; animation-delay:1.5s; }
+.bolt:nth-child(5){ left:90%; animation-delay:2s; }
+@keyframes flash { 0%,100%{opacity:0} 50%{opacity:1} }
+
+/* ===== Hamburger ===== */
+.hamburger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    cursor: pointer;
+}
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 5px 0;
+    transition: 0.3s;
+}
+.hamburger.open div:nth-child(1){ transform: rotate(-45deg) translate(-5px,6px); }
+.hamburger.open div:nth-child(2){ opacity: 0; }
+.hamburger.open div:nth-child(3){ transform: rotate(45deg) translate(-5px,-6px); }
+
+/* ===== Menu ===== */
+.menu {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #111;
+    transition: 0.3s;
+    z-index: 999;
+}
+.menu.open { left: 0; }
+.menu ul { list-style: none; padding: 60px 20px; }
+.menu li { margin: 20px 0; }
+.menu a { color: #fff; text-decoration: none; font-size: 18px; }
+.submenu { display: none; padding-left: 15px; }
+.submenu.open { display: block; }
+.submenu a { font-size: 16px; color: #bbb; }
+
+/* ===== Section ===== */
+section {
+    padding: 80px 20px;
+    max-width: 1400px;
+    margin: auto;
+    text-align: center;
+}
+h1 {
+    font-size: 3em;
+    text-shadow: 0 0 15px red;
+    margin-bottom: 50px;
+}
+
+/* ===== Episodes Layout ===== */
+.episodes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* ===== Episode Card ===== */
+.episode {
+    width: 360px;
+    height: 200px;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255,0,0,0.35), inset 0 0 20px rgba(255,0,0,0.25);
+    transition: all .4s ease;
+}
+.episode img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+.episode:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px rgba(255,0,0,.9), 0 0 80px rgba(255,0,0,.5);
+}
+.episode:hover img { transform: scale(1.1); }
+
+/* ===== Description Overlay ===== */
+.description {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: .4s;
+}
+.episode:hover .description { opacity: 1; }
+.description h3 { color: red; text-shadow: 0 0 10px red; margin-bottom: 10px; }
+
+/* ===== Download Button ===== */
+.download-container { margin-top: 60px; }
+.download-btn {
+    font-size: 1.3em;
+    padding: 16px 40px;
+    background: linear-gradient(90deg,#ff0000,#fff,#ff0000);
+    background-size:200% auto;
+    background-clip:text;
+    color: transparent;
+    animation: shimmer 2s linear infinite;
+    border:none;
+    cursor:pointer;
+    border-radius: 10px;
+    transition: .3s;
+}
+.download-btn:hover {
+    text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+}
+@keyframes shimmer { to { background-position:200% center; } }
+
+#loader { display:none; margin-top:10px; color:red; font-weight:bold; }
+
+/* ===== Footer ===== */
+footer { background: #111; padding: 20px; text-align: center; }
+
+/* ===== Next Seasons Section ===== */
+.next-seasons {
+    margin-top: 80px;
+}
+.next-seasons h2 {
+    text-align: center;
+    font-size: 2em;
+    color: #ff0000;
+    text-shadow: 0 0 10px red;
+    margin-bottom: 40px;
+}
+.next-seasons a {
+    display: inline-block;
+    margin: 10px 20px;
+    padding: 12px 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid red;
+    border-radius: 8px;
+    box-shadow: 0 0 15px red;
+    transition: 0.3s;
+}
+.next-seasons a:hover {
+    box-shadow: 0 0 30px red;
+    background: red;
+    color: #000;
+}
+</style>
+</head>
+<body>
+
+<!-- Thunder Background -->
+<div class="thunder">
+    <div class="bolt"></div>
+    <div class="bolt"></div>
+    <div class="bolt"></div>
+    <div class="bolt"></div>
+    <div class="bolt"></div>
+</div>
+
+<!-- Hamburger -->
+<div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+</div>
+
+<!-- Menu -->
+<nav class="menu" id="menu">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Stranger Things</a></li>
+        <li><a href="movies.html">Movies</a></li>
+      
+        <li>
+            <a href="#" onclick="toggleSubmenu('seasons')">Seasons</a>
+            <ul class="submenu" id="submenu-seasons">
+                <li><a href="season1.html">Season 1</a></li>
+                <li><a href="season2.html">Season 2</a></li>
+                <li><a href="season3.html">Season 3</a></li>
+                <li><a href="season4.html">Season 4</a></li>
+                <li><a href="season5.html">Season 5</a></li>
+            </ul>
+              <li><a href="aboutus.html">About Us</a></li>
+        </li>
+    </ul>
+</nav>
+
+<section>
+<h1>Season 3 Episodes</h1>
+
+<div class="episodes">
+    <div class="episode">
+        <img src="img/s3/ep1.png" alt="Episode 1">
+        <div class="description">
+            <h3>Chapter One: Suzie, Do You Copy?</h3>
+            <p>Joyce and Hopper enjoy a new summer in Hawkins. The kids face new threats and secrets emerge at the Starcourt Mall.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep2.png" alt="Episode 2">
+        <div class="description">
+            <h3>Chapter Two: The Mall Rats</h3>
+            <p>The gang investigates strange occurrences at Starcourt Mall and Dustin returns with a mysterious radio signal.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep3.png" alt="Episode 3">
+        <div class="description">
+            <h3>Chapter Three: The Case of the Missing Lifeguard</h3>
+            <p>A series of disappearances start troubling Hawkins, and the Mind Flayer's plan begins to unfold.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep4.png" alt="Episode 4">
+        <div class="description">
+            <h3>Chapter Four: The Sauna Test</h3>
+            <p>Hopper tries to protect Hawkins from emerging threats while Eleven's powers are tested in unexpected ways.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep5.png" alt="Episode 5">
+        <div class="description">
+            <h3>Chapter Five: The Flayed</h3>
+            <p>The Mind Flayer's control grows stronger, creating chaos among Hawkins residents and testing loyalties.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep6.png" alt="Episode 6">
+        <div class="description">
+            <h3>Chapter Six: E Pluribus Unum</h3>
+            <p>Secrets come to light, alliances are tested, and the battle with the Mind Flayer escalates.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep7.png" alt="Episode 7">
+        <div class="description">
+            <h3>Chapter Seven: The Bite</h3>
+            <p>Tensions rise as the Mind Flayer attacks with deadly force, endangering the lives of Hawkins residents.</p>
+        </div>
+    </div>
+    <div class="episode">
+        <img src="img/s3/ep8.png" alt="Episode 8">
+        <div class="description">
+            <h3>Chapter Eight: The Battle of Starcourt</h3>
+            <p>The climactic showdown occurs at Starcourt Mall as the kids and adults fight the Mind Flayer and its minions.</p>
+        </div>
+    </div>
+</div>
+
+<div class="download-container">
+    <button class="download-btn" onclick="downloadSeason()">⬇ Download Full Season HD</button>
+    <div id="loader">Preparing download… Please wait</div>
+</div>
+
+<div class="next-seasons">
+    <h2>Next Seasons</h2>
+    <a href="season4.html">Season 4</a>
+    <a href="season5.html">Season 5</a>
+</div>
+
+</section>
+
+<footer>
+    <p>&copy; 2025 Stranger Things Fan Site</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.querySelector('.hamburger').classList.toggle('open');
+    document.getElementById('menu').classList.toggle('open');
+}
+function toggleSubmenu(id) {
+    document.getElementById('submenu-'+id).classList.toggle('open');
+}
+function downloadSeason() {
+    const btn = document.querySelector('.download-btn');
+    const loader = document.getElementById('loader');
+    btn.style.display = 'none';
+    loader.style.display = 'block';
+    setTimeout(()=>window.location.href="https://tpi.li/Stranger_Things_Season_3",3000);
+}
+</script>
+</body>
+</html>

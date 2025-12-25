@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="img/dd.png">
+<title>Stranger Things | Home</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ===== THUNDER ===== */
+.thunder{position:fixed;inset:0;z-index:-1}
+.bolt{
+    position:absolute;width:3px;height:100%;
+    background:linear-gradient(to bottom, transparent, red, transparent);
+    animation:flash 2s infinite;opacity:0
+}
+.bolt:nth-child(1){left:20%;animation-delay:0s}
+.bolt:nth-child(2){left:40%;animation-delay:.5s}
+.bolt:nth-child(3){left:60%;animation-delay:1s}
+.bolt:nth-child(4){left:80%;animation-delay:1.5s}
+@keyframes flash{0%,100%{opacity:0}50%{opacity:.8}}
+
+/* ===== MENU ===== */
+.hamburger{
+    position:fixed;top:20px;left:20px;
+    z-index:1000;cursor:pointer
+}
+.hamburger div{
+    width:25px;height:3px;background:#fff;
+    margin:5px 0;
+}
+.menu{
+    position:fixed;top:0;left:-260px;
+    width:260px;height:100%;
+    background:#111;
+    transition:.35s ease;
+    z-index:999
+}
+.menu.open{left:0}
+.menu ul{list-style:none;padding:60px 20px}
+.menu li{margin:18px 0}
+.menu a{color:#fff;text-decoration:none;font-size:18px}
+
+/* submenu animation */
+.submenu{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s ease;
+    padding-left:15px
+}
+.submenu.open{max-height:500px}
+.submenu a{font-size:16px;color:#ccc}
+
+/* ===== HERO ===== */
+header{
+    height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+header h1{
+    font-size:3.6em;
+    letter-spacing:4px;
+    background:linear-gradient(90deg,#ff0000,#fff,#ff0000);
+    background-size:200% auto;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 3s linear infinite
+}
+@keyframes shimmer{to{background-position:200% center}}
+
+/* ===== SECTIONS ===== */
+.section{
+    max-width:1400px;
+    margin:100px auto;
+    padding:0 20px;
+}
+.section h2{
+    color:red;
+    font-size:2.3em;
+    margin-bottom:30px;
+}
+
+/* ===== CINEMATIC CARD ===== */
+.cinematic-card{
+    position:relative;
+    height:85vh;
+    min-height:600px;
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:0 0 70px rgba(255,0,0,.45);
+    transition:.6s ease;
+}
+.cinematic-card:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 100px rgba(255,0,0,.7);
+}
+
+/* slideshow */
+.slide{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1.4s ease, transform 6s ease;
+}
+.slide.active{
+    opacity:1;
+    transform:scale(1.05);
+}
+
+/* overlay */
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.9), transparent 65%);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:40px;
+}
+
+.info-box{
+    text-align:center;
+    max-width:720px;
+}
+.info-box h3{
+    font-size:2.6em;
+    color:#ff0000;
+    margin-bottom:12px;
+}
+.info-box p{
+    font-size:1.25em;
+    line-height:1.6;
+    opacity:.9;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown{
+    text-align:center;
+    margin:120px 20px;
+}
+.countdown h2{
+    font-size:2.2em;
+    color:red;
+}
+.timer{
+    font-size:2.4em;
+    letter-spacing:2px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#111;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="thunder">
+    <div class="bolt"></div><div class="bolt"></div>
+    <div class="bolt"></div><div class="bolt"></div>
+</div>
+
+<div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+</div>
+
+<nav class="menu" id="menu">
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Stranger Things</a></li>
+    <li><a href="movies.html">Movies</a></li>
+
+    <li>
+        <a href="javascript:void(0)" onclick="toggleSubmenu()">Seasons</a>
+        <ul class="submenu" id="submenu">
+            <li><a href="season1.html">Season 1</a></li>
+            <li><a href="season2.html">Season 2</a></li>
+            <li><a href="season3.html">Season 3</a></li>
+            <li><a href="season4.html">Season 4</a></li>
+            <li><a href="season5.html">Season 5</a></li>
+        </ul>
+    </li>
+
+    <li><a href="aboutus.html">About Us</a></li>
+</ul>
+</nav>
+
+<header>
+    <h1>WELCOME TO THE UPSIDE DOWN</h1>
+</header>
+
+<!-- CHARACTERS -->
+<div class="section">
+<h2>Characters</h2>
+<div class="cinematic-card" id="charCard">
+    <img class="slide active" src="img/eleven.png">
+    <img class="slide" src="img/mike.png">
+    <img class="slide" src="img/dustin.png">
+    <img class="slide" src="img/steve.png">
+    <div class="overlay">
+        <div class="info-box">
+            <h3 id="charName">Eleven</h3>
+            <p id="charDesc">A girl with terrifying psychic powers.</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- MONSTERS -->
+<div class="section">
+<h2>Monsters</h2>
+<div class="cinematic-card" id="monsterCard">
+    <img class="slide active" src="img/vecna.png">
+    <img class="slide" src="img/mindflayer.png">
+    <img class="slide" src="img/demo.png">
+    <div class="overlay">
+        <div class="info-box">
+            <h3 id="monsterName">Vecna</h3>
+            <p id="monsterDesc">The ruler of the Upside Down.</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown">
+    <h2>Stranger Things 5 • Volume 2</h2>
+    <div class="timer" id="timer"></div>
+</div>
+
+<footer>
+<p>© 2025 Stranger Things Fan Site</p>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const submenu = document.getElementById("submenu");
+const timer = document.getElementById("timer");
+
+function toggleMenu(){
+    menu.classList.toggle("open");
+}
+
+function toggleSubmenu(){
+    submenu.classList.toggle("open");
+}
+
+/* ===== SLIDESHOW ===== */
+function slideshow(cardId,nameId,descId,data){
+ const slides=document.querySelectorAll(`#${cardId} .slide`);
+ let i=0;
+ setInterval(()=>{
+  slides[i].classList.remove("active");
+  i=(i+1)%slides.length;
+  slides[i].classList.add("active");
+  document.getElementById(nameId).innerText=data[i].name;
+  document.getElementById(descId).innerText=data[i].desc;
+ },4500);
+}
+
+slideshow("charCard","charName","charDesc",[
+ {name:"Eleven",desc:"A girl with terrifying psychic powers."},
+ {name:"Mike Wheeler",desc:"The heart of the party."},
+ {name:"Dustin Henderson",desc:"Brains, loyalty and humor."},
+ {name:"Steve Harrington",desc:"The ultimate babysitter hero."}
+]);
+
+slideshow("monsterCard","monsterName","monsterDesc",[
+ {name:"Vecna",desc:"The ruler of the Upside Down."},
+ {name:"Mind Flayer",desc:"A shadow controlling Hawkins."},
+ {name:"Demogorgon",desc:"The nightmare that started it all."}
+]);
+
+/* ===== COUNTDOWN ===== */
+const release=new Date("Dec 26, 2025 06:30:00").getTime();
+setInterval(()=>{
+ const now=Date.now();
+ const d=release-now;
+ if(d<=0){
+    timer.innerText="NOW STREAMING 🔥";
+    return;
+ }
+ const days=Math.floor(d/(1000*60*60*24));
+ const h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+ const m=Math.floor((d%(1000*60*60))/(1000*60));
+ const s=Math.floor((d%(1000*60))/1000);
+ timer.innerText=`${days}d ${h}h ${m}m ${s}s`;
+},1000);
+</script>
+
+</body>
+</html>

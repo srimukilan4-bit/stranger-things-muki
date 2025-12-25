@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranger Things | Movies</title>
+<link rel="icon" type="image/png" href="img/dd.png">
+<style>
+/* ===== GLOBAL ===== */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ===== THUNDER ===== */
+.thunder{position:fixed;inset:0;pointer-events:none;z-index:-1;}
+.bolt{
+    position:absolute;width:2px;height:100%;
+    background:linear-gradient(to bottom,transparent,#ff0000,transparent);
+    animation:flash 2s infinite;
+}
+.bolt:nth-child(1){left:10%}
+.bolt:nth-child(2){left:30%;animation-delay:.4s}
+.bolt:nth-child(3){left:50%;animation-delay:.8s}
+.bolt:nth-child(4){left:70%;animation-delay:1.2s}
+.bolt:nth-child(5){left:90%;animation-delay:1.6s}
+@keyframes flash{0%,100%{opacity:0}50%{opacity:1}}
+
+/* ===== HAMBURGER ===== */
+.hamburger{position:fixed;top:20px;left:20px;cursor:pointer;z-index:1000}
+.hamburger div{width:25px;height:3px;background:#fff;margin:5px 0;transition:.3s}
+.hamburger.open div:nth-child(1){transform:rotate(-45deg) translate(-5px,6px)}
+.hamburger.open div:nth-child(2){opacity:0}
+.hamburger.open div:nth-child(3){transform:rotate(45deg) translate(-5px,-6px)}
+
+/* ===== MENU ===== */
+.menu{
+    position:fixed;top:0;left:-260px;
+    width:260px;height:100%;
+    background:#111;
+    transition:.3s;
+    z-index:999;
+}
+.menu.open{left:0}
+.menu ul{list-style:none;padding:70px 20px}
+.menu li{margin:20px 0}
+.menu a{text-decoration:none;color:#fff;font-size:18px}
+.submenu{display:none;padding-left:15px}
+.submenu.open{display:block}
+.submenu a{font-size:16px;color:#bbb}
+
+/* ===== SECTION ===== */
+section{
+    padding:80px 20px;
+    max-width:1400px;
+    margin:auto;
+    text-align:center;
+}
+h1{
+    font-size:3em;
+    text-shadow:0 0 20px red;
+    margin-bottom:20px;
+}
+p.intro{color:#bbb;margin-bottom:60px}
+
+/* ===== MOVIE GRID ===== */
+.movies{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:50px;
+}
+
+/* ===== MOVIE CARD (NEON PANEL) ===== */
+.movie{
+    width:340px;
+    height:220px;
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:
+        0 0 20px rgba(255,0,0,.4),
+        inset 0 0 20px rgba(255,0,0,.25);
+    transition:.4s;
+}
+.movie img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+/* ===== HOVER EFFECT ===== */
+.movie:hover{
+    transform:translateY(-12px) scale(1.06);
+    box-shadow:
+        0 0 40px rgba(255,0,0,.9),
+        0 0 80px rgba(255,0,0,.6);
+}
+.movie:hover img{transform:scale(1.12)}
+
+/* ===== OVERLAY ===== */
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.88);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:20px;
+    opacity:0;
+    transition:.4s;
+}
+.movie:hover .overlay{opacity:1}
+.overlay h3{
+    color:red;
+    text-shadow:0 0 10px red;
+    margin-bottom:10px;
+}
+.overlay p{font-size:14px;color:#ccc;margin-bottom:15px}
+.overlay a{
+    align-self:center;
+    padding:10px 22px;
+    border:2px solid red;
+    border-radius:8px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 0 15px red;
+    transition:.3s;
+}
+.overlay a:hover{
+    background:red;
+    color:#000;
+    box-shadow:0 0 30px red;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#111;
+    padding:20px;
+    text-align:center;
+    margin-top:80px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Thunder -->
+<div class="thunder">
+    <div class="bolt"></div><div class="bolt"></div>
+    <div class="bolt"></div><div class="bolt"></div>
+    <div class="bolt"></div>
+</div>
+
+<!-- Hamburger -->
+<div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+</div>
+
+<!-- Menu -->
+<nav class="menu" id="menu">
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="movies.html">Movies</a></li>
+    <li>
+        <a href="#" onclick="toggleSubmenu()">Seasons</a>
+        <ul class="submenu" id="submenu">
+            <li><a href="season1.html">Season 1</a></li>
+            <li><a href="season2.html">Season 2</a></li>
+            <li><a href="season3.html">Season 3</a></li>
+            <li><a href="season4.html">Season 4</a></li>
+            <li><a href="season5.html">Season 5</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+<section>
+<h1>Stranger Things — Movies</h1>
+<p class="intro">Each season reimagined as a cinematic neon panel. Enter Hawkins.</p>
+
+<div class="movies">
+
+<!-- SEASON 1 -->
+<div class="movie">
+<img src="https://via.placeholder.com/600x400/000/fff?text=Season+1">
+<div class="overlay">
+<h3>Season 1 — The Beginning</h3>
+<p>Will vanishes, Eleven appears, and the Upside Down awakens.</p>
+<a href="season1.html">View Episodes</a>
+</div>
+</div>
+
+<!-- SEASON 2 -->
+<div class="movie">
+<img src="https://via.placeholder.com/600x400/000/fff?text=Season+2">
+<div class="overlay">
+<h3>Season 2 — Mind Flayer</h3>
+<p>The Shadow Monster spreads as Hawkins fights back.</p>
+<a href="season2.html">View Episodes</a>
+</div>
+</div>
+
+<!-- SEASON 3 -->
+<div class="movie">
+<img src="https://via.placeholder.com/600x400/000/fff?text=Season+3">
+<div class="overlay">
+<h3>Season 3 — Starcourt</h3>
+<p>Russians, the mall, and a terrifying new form of evil.</p>
+<a href="season3.html">View Episodes</a>
+</div>
+</div>
+
+<!-- SEASON 4 -->
+<div class="movie">
+<img src="https://via.placeholder.com/600x400/000/fff?text=Season+4">
+<div class="overlay">
+<h3>Season 4 — Vecna</h3>
+<p>Past sins return as Vecna hunts from the Upside Down.</p>
+<a href="season4.html">View Episodes</a>
+</div>
+</div>
+
+<!-- SEASON 5 -->
+<div class="movie">
+<img src="https://via.placeholder.com/600x400/000/fff?text=Season+5">
+<div class="overlay">
+<h3>Season 5 — The Final Chapter</h3>
+<p>The ultimate war for Hawkins. Only one world survives.</p>
+<a href="season5.html">View Episodes</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>&copy; 2025 Stranger Things Fan Site</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.querySelector('.hamburger').classList.toggle('open');
+    document.getElementById('menu').classList.toggle('open');
+}
+function toggleSubmenu(){
+    document.getElementById('submenu').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
